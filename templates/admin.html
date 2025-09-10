@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="admin-panel">
+    <div class="container">
+        <div class="admin-header">
+            <h1>Admin Panel</h1>
+            <p>Manage IEEE Hackathon 2024</p>
+        </div>
+
+        <div class="admin-content">
+            <!-- Theme Announcement -->
+            <div class="admin-card">
+                <h2>Theme Announcement</h2>
+                
+                {% if themes.announced %}
+                <div class="current-themes">
+                    <h3>Current Themes (Announced)</h3>
+                    <div class="theme-list">
+                        {% for theme in themes.themes %}
+                        <div class="theme-item">{{ theme }}</div>
+                        {% endfor %}
+                    </div>
+                    <p class="announcement-time">
+                        Announced: {{ themes.announcement_time }}
+                    </p>
+                </div>
+                {% else %}
+                <div class="theme-form">
+                    <h3>Announce Themes</h3>
+                    <form id="themeForm">
+                        <div class="theme-inputs">
+                            <input type="text" id="theme1" placeholder="Theme 1" required>
+                            <input type="text" id="theme2" placeholder="Theme 2" required>
+                            <input type="text" id="theme3" placeholder="Theme 3" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow">
+                            🚀 Announce Themes
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Registrations Overview -->
+            <div class="admin-card">
+                <h2>Registrations</h2>
+                <div class="registration-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalTeams">0</span>
+                        <span class="stat-label">Total Teams</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalParticipants">0</span>
+                        <span class="stat-label">Total Participants</span>
+                    </div>
+                </div>
+                
+                <div class="registrations-list" id="registrationsList">
+                    <!-- Registrations will be loaded here -->
+                </div>
+                
+                <button id="refreshRegistrations" class="btn btn-secondary">
+                    Refresh Data
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Theme announcement
+document.getElementById('themeForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const themes = [
+        document.getElementById('theme1').value.trim(),
+        document.getElementById('theme2').value.trim(),
+        document.getElementById('theme3').value.trim()
+    ].filter(theme => theme !== '');
+    
+    if (themes.length < 2) {
+        alert('Please enter at least 2 themes');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/announce_themes', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ themes })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Add dramatic announcement effect
+            announceThemes(themes);
+            setTimeout(() => {
+                location.reload();
+            }, 3000);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to announce themes');
+    }
+});
+
+// Dramatic theme announcement
+function announceThemes(themes) {
+    const overlay = document.createElement('div');
+    overlay.className = 'announcement-overlay';
+    overlay.innerHTML = `
+        <div class="announcement-content">
+            <h1 class="announcement-title">THEMES ANNOUNCED!</h1>
+            <div class="announcement-themes">
+                ${themes.map(theme => `<div class="announcement-theme">${theme}</div>`).join('')}
+            </div>
+            <div class="announcement-sparkles"></div>
+        </div>
+    `;
+    
+    document.body.appendChild(overlay);
+    
+    // Add sparkle effects
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            createSparkle();
+        }, i * 50);
+    }
+}
+
+function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.top = Math.random() * 100 + '%';
+    sparkle.textContent = '✨';
+    
+    document.querySelector('.announcement-sparkles').appendChild(sparkle);
+    
+    setTimeout(() => sparkle.remove(), 2000);
+}
+
+// Load registrations
+async function loadRegistrations() {
+    try {
+        const response = await fetch('/api/registrations');
+        const registrations = await response.json();
+        
+        document.getElementById('totalTeams').textContent = registrations.length;
+        document.getElementById('totalParticipants').textContent = 
+            registrations.reduce((sum, team) => sum + team.members.length, 0);
+        
+        const listContainer = document.getElementById('registrationsList');
+        listContainer.innerHTML = '';
+        
+        registrations.forEach(team => {
+            const teamElement = document.createElement('div');
+            teamElement.className = 'registration-item';
+            teamElement.innerHTML = `
+                <div class="team-info">
+                    <h4>${team.teamName}</h4>
+                    <p>${team.members.length} member(s)</p>
+                    <small>Registered: ${new Date(team.timestamp).toLocaleString()}</small>
+                </div>
+                <div class="team-members">
+                    ${team.members.map(member => `
+                        <div class="member-info">
+                            <strong>${member.name}</strong> ${member.isLeader ? '(Leader)' : ''}
+                            <br><small>${member.email} • Year ${member.year}</small>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            listContainer.appendChild(teamElement);
+        });
+        
+    } catch (error) {
+        console.error('Error loading registrations:', error);
+    }
+}
+
+// Refresh button
+document.getElementById('refreshRegistrations').addEventListener('click', loadRegistrations);
+
+// Load registrations on page load
+loadRegistrations();
+
+// Auto-refresh every 30 seconds
+setInterval(loadRegistrations, 30000);
+</script>
+{% endblock %}

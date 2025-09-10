@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="register-hero">
+    <div class="container">
+        <div class="register-header">
+            <h1 class="register-title">
+                <span class="glitch" data-text="Register">Register</span>
+                <span class="highlight">Now</span>
+            </h1>
+            <p class="register-subtitle">Join the most epic hackathon of the year!</p>
+        </div>
+    </div>
+</section>
+
+<section class="registration-form-section">
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Team Registration</h2>
+                <p>Build your dream team (1-4 members)</p>
+            </div>
+
+            <form id="registrationForm" class="registration-form">
+                <div class="form-group">
+                    <label for="teamName">Team Name *</label>
+                    <input type="text" id="teamName" name="teamName" required 
+                           placeholder="Enter your epic team name">
+                </div>
+
+                <div class="team-size-selector">
+                    <label>Team Size *</label>
+                    <div class="size-options">
+                        <input type="radio" id="size1" name="teamSize" value="1">
+                        <label for="size1" class="size-option">
+                            <span class="size-number">1</span>
+                            <span class="size-text">Solo Warrior</span>
+                        </label>
+
+                        <input type="radio" id="size2" name="teamSize" value="2" checked>
+                        <label for="size2" class="size-option">
+                            <span class="size-number">2</span>
+                            <span class="size-text">Dynamic Duo</span>
+                        </label>
+
+                        <input type="radio" id="size3" name="teamSize" value="3">
+                        <label for="size3" class="size-option">
+                            <span class="size-number">3</span>
+                            <span class="size-text">Triple Threat</span>
+                        </label>
+
+                        <input type="radio" id="size4" name="teamSize" value="4">
+                        <label for="size4" class="size-option">
+                            <span class="size-number">4</span>
+                            <span class="size-text">Fantastic Four</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="membersContainer" class="members-container">
+                    <!-- Member forms will be dynamically generated here -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-glow">
+                        <span>Register Team</span>
+                        <div class="btn-particles"></div>
+                    </button>
+                </div>
+            </form>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                <div class="success-content">
+                    <div class="success-icon">🎉</div>
+                    <h3>Registration Successful!</h3>
+                    <p>Your team has been registered for IEEE Hackathon 2024.</p>
+                    <div class="success-details">
+                        <p><strong>Team ID:</strong> <span id="teamId"></span></p>
+                        <p><strong>Team Name:</strong> <span id="confirmTeamName"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Info Sidebar -->
+        <div class="registration-info">
+            <div class="info-card">
+                <h3>Event Details</h3>
+                <div class="info-item">
+                    <span class="info-icon">📅</span>
+                    <div>
+                        <strong>Dates</strong>
+                        <p>17-19 September 2024</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">⏰</span>
+                    <div>
+                        <strong>Duration</strong>
+                        <p>72 Hours</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">👥</span>
+                    <div>
+                        <strong>Team Size</strong>
+                        <p>1-4 Members</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🏆</span>
+                    <div>
+                        <strong>Total Prizes</strong>
+                        <p>500+ DHS</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>What to Bring</h3>
+                <ul class="checklist">
+                    <li>Laptop & Charger</li>
+                    <li>Your Creativity</li>
+                    <li>Team Spirit</li>
+                    <li>Student ID</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentTeamSize = 2;
+
+// Team size change handler
+document.querySelectorAll('input[name="teamSize"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        currentTeamSize = parseInt(this.value);
+        generateMemberForms();
+    });
+});
+
+// Generate member forms based on team size
+function generateMemberForms() {
+    const container = document.getElementById('membersContainer');
+    container.innerHTML = '';
+
+    for (let i = 1; i <= currentTeamSize; i++) {
+        const memberForm = createMemberForm(i);
+        container.appendChild(memberForm);
+    }
+}
+
+// Create individual member form
+function createMemberForm(memberNum) {
+    const div = document.createElement('div');
+    div.className = 'member-form';
+    div.innerHTML = `
+        <h4>Member ${memberNum} ${memberNum === 1 ? '(Team Leader)' : ''}</h4>
+        <div class="member-fields">
+            <div class="form-group">
+                <label for="name${memberNum}">Full Name *</label>
+                <input type="text" id="name${memberNum}" name="name${memberNum}" required 
+                       placeholder="Enter full name">
+            </div>
+            <div class="form-group">
+                <label for="email${memberNum}">University Email *</label>
+                <input type="email" id="email${memberNum}" name="email${memberNum}" required 
+                       placeholder="student@example.com">
+            </div>
+            <div class="form-group">
+                <label for="phone${memberNum}">Phone Number *</label>
+                <input type="tel" id="phone${memberNum}" name="phone${memberNum}" required 
+                       placeholder="+971 XX XXX XXXX">
+            </div>
+            <div class="form-group">
+                <label for="year${memberNum}">Academic Year *</label>
+                <select id="year${memberNum}" name="year${memberNum}" required>
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+            </div>
+        </div>
+    `;
+    return div;
+}
+
+// Form submission handler
+document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const teamName = formData.get('teamName');
+    const teamSize = parseInt(formData.get('teamSize'));
+    
+    const members = [];
+    for (let i = 1; i <= teamSize; i++) {
+        members.push({
+            name: formData.get(`name${i}`),
+            email: formData.get(`email${i}`),
+            phone: formData.get(`phone${i}`),
+            year: formData.get(`year${i}`),
+            isLeader: i === 1
+        });
+    }
+    
+    try {
+        const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                teamName: teamName,
+                members: members
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Show success message
+            document.getElementById('teamId').textContent = result.id;
+            document.getElementById('confirmTeamName').textContent = teamName;
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('registrationForm').style.display = 'none';
+            
+            // Add celebration animation
+            celebrate();
+        } else {
+            alert('Registration failed: ' + result.error);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Registration failed. Please try again.');
+    }
+});
+
+// Celebration animation
+function celebrate() {
+    // Create floating particles
+    for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+            createCelebrationParticle();
+        }, i * 100);
+    }
+}
+
+function createCelebrationParticle() {
+    const particle = document.createElement('div');
+    particle.className = 'celebration-particle';
+    particle.textContent = ['🎉', '🚀', '⭐', '💻', '🔥'][Math.floor(Math.random() * 5)];
+    
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    
+    document.body.appendChild(particle);
+    
+    setTimeout(() => {
+        particle.remove();
+    }, 5000);
+}
+
+// Initialize with default team size
+generateMemberForms();
+</script>
+{% endblock %}

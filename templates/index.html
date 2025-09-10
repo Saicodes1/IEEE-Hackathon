@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">
+                <span class="glitch" data-text="IEEE">IEEE</span>
+                <span class="hero-highlight">HACKATHON</span>
+                <span class="hero-year">2024</span>
+            </h1>
+            <div class="hero-subtitle">
+                <span class="typewriter" data-text="Build • Innovate • Transform • Code"></span>
+            </div>
+            <div class="hero-date">
+                <div class="date-item">
+                    <span class="date-number">17-19</span>
+                    <span class="date-text">September</span>
+                </div>
+                <div class="countdown" id="countdown">
+                    <div class="event-live-banner"><span class="live-dot"></span> EVENT LIVE!</div>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-glow">
+                    <span>Register Now</span>
+                    <div class="btn-particles"></div>
+                </a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-code"></div>
+            <div class="hologram"></div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <div class="scroll-arrow"></div>
+    </div>
+</section>
+
+<!-- Theme Announcement Section -->
+<section class="themes" id="themes">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-decorator">▶</span>
+                Theme Announcement
+                <span class="title-decorator">◀</span>
+            </h2>
+        </div>
+        
+        <div class="theme-container" id="themeContainer">
+            {% if themes.announced %}
+                <div class="themes-revealed">
+                    <div class="themes-grid">
+                        {% for theme in themes.themes %}
+                        <div class="theme-card">
+                            <div class="theme-icon">🚀</div>
+                            <h3>{{ theme }}</h3>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="themes-mystery">
+                    <div class="mystery-box">
+                        <div class="mystery-content">
+                            <div class="lock-icon">🔒</div>
+                            <h3>Themes Coming Soon...</h3>
+                            <p>The hackathon themes will be announced live during the opening ceremony!</p>
+                            <div class="mystery-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">About the Event</h2>
+                <p>Join us for 72 hours of intense coding, innovation, and collaboration. IEEE Hackathon 2024 brings together the brightest minds to solve real-world problems using cutting-edge technology.</p>
+                
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <h4>72 Hours</h4>
+                        <p>Non-stop coding marathon</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👥</div>
+                        <h4>Team Building</h4>
+                        <p>1-4 members per team</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🏆</div>
+                        <h4>Amazing Prizes</h4>
+                        <p>Win up to 200 DHS</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <h4>Mentorship+Workshop</h4>
+                        <p>Workshop on figma and AI related tools. Expert guidance available.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="floating-elements"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Prizes Section -->
+<section class="prizes" id="prizes">
+    <div class="container">
+        <h2 class="section-title">Prizes & Recognition</h2>
+        <div class="prizes-grid">
+            <div class="prize-card prize-1st">
+                <div class="prize-rank">🥇</div>
+                <h3>1st Place</h3>
+                <div class="prize-amount">200 DHS</div>
+                <p>Champions of Innovation</p>
+            </div>
+            <div class="prize-card prize-2nd">
+                <div class="prize-rank">🥈</div>
+                <h3>2nd Place</h3>
+                <div class="prize-amount">150 DHS</div>
+                <p>Excellence in Execution</p>
+            </div>
+            <div class="prize-card prize-3rd">
+                <div class="prize-rank">🥉</div>
+                <h3>3rd Place</h3>
+                <div class="prize-amount">100 DHS</div>
+                <p>Creative Solutions</p>
+            </div>
+            <div class="prize-card prize-fresher">
+                <div class="prize-rank">🌟</div>
+                <h3>Best Fresher</h3>
+                <div class="prize-amount">50 DHS</div>
+                <p>Rising Stars</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rules Section -->
+<section class="rules" id="rules">
+    <div class="container">
+        <h2 class="section-title">Rules & Guidelines</h2>
+        <div class="rules-content">
+            <div class="rule-item">
+                <div class="rule-number">01</div>
+                <div class="rule-text">
+                    <h4>Team Size</h4>
+                    <p>Teams can have 1-4 members. Solo participants are welcome!</p>
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-number">02</div>
+                <div class="rule-text">
+                    <h4>Original Work</h4>
+                    <p>All prototypes must be created during the hackathon. No pre-existing projects.</p>
+                </div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-number">03</div>
+                <div class="rule-text">
+                    <h4>Presentation</h4>
+                    <p>Participants must present their projects to the judges.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Judging Criteria Section -->
+<section class="judging-criteria" id="judging-criteria">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-decorator">🧑‍⚖️</span>
+                Judging Criteria
+            </h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">💡</div>
+                <h4>Innovation and Creativity</h4>
+                <p>How original and creative is the solution?</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h4>AI Integration and Technical Depth</h4>
+                <p>Depth of AI usage and technical implementation.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✔️</div>
+                <h4>Feasibility</h4>
+                <p>Is the solution practical and implementable?</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌱</div>
+                <h4>Impact of Sustainability</h4>
+                <p>Does the project promote sustainability?</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🖥️</div>
+                <h4>Prototype and User Experience</h4>
+                <p>Quality of prototype and user experience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Theme announcement real-time updates
+function checkThemes() {
+    fetch('/api/themes')
+        .then(response => response.json())
+        .then(data => {
+            if (data.announced && !document.querySelector('.themes-revealed')) {
+                location.reload(); // Refresh to show themes
+            }
+        });
+}
+
+// Check for theme updates every 10 seconds
+setInterval(checkThemes, 10000);
+</script>
+{% endblock %}

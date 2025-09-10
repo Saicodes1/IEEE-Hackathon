@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "teamName": "saisai",
+    "members": [
+      {
+        "name": "saiuday",
+        "email": "f20230254@dubai.bits-pilani.ac.in",
+        "phone": "+971 529324413",
+        "year": "1",
+        "isLeader": true
+      }
+    ],
+    "timestamp": "2025-09-10T23:27:24.414150"
+  }
+]
